@@ -1,0 +1,103 @@
+# ============================================================================
+# Netlify 301 Redirects — Migración desde WordPress (dojozencastello.es)
+# En el WordPress anterior: '/es/*' era español y la raíz '/*' era catalán.
+# En la nueva web Astro:    '/' es español y '/ca/*' es catalán.
+# ============================================================================
+
+# --- Antiguas rutas en español (/es/...) -> nuevas rutas en raíz (/) ---
+/es                                 /                                   301
+/es/blog                            /blog                               301
+/es/contacto                        /#horario-ubicacion                 301
+/es/imatges                         /galeria                            301
+/es/linaje                          /linaje                             301
+/es/politica-de-privacidad          /privacidad                         301
+/es/vicente-gyoko-breva             /vicent-gyoko-breva                 301
+
+# Práctica y subsecciones antiguas (ES)
+/es/sobre-la-practica               /practica                           301
+/es/zen                             /practica#zen                       301
+/es/soto-zen                        /practica#soto-zen                  301
+/es/zazen                           /practica#zazen                     301
+/es/kinhin                          /practica#kinhin                    301
+/es/tecnica                         /practica#tecnica                   301
+
+# Maestros del linaje antiguos (ES)
+/es/buda-sakyamuni                  /linaje#sakyamuni                   301
+/es/bodhidharma                     /linaje#bodhidharma                 301
+/es/dogen                           /linaje#dogen                       301
+/es/kodo-sawaki                     /linaje#sawaki                      301
+/es/taisen-deshimaru                /linaje#deshimaru                   301
+/es/roland-yuno-rech                /linaje#rech                        301
+/es/lluis-nansen-salas              /linaje#nansen                      301
+
+# Recursos antiguos (ES)
+/es/textos                          /recursos#textos                    301
+/es/textos-2                        /recursos#textos                    301
+/es/sutres                          /recursos#sutras                    301
+/es/mediateca                       /recursos#mediateca                 301
+
+# Artículos del blog antiguos sin prefijo /blog/ (ES)
+/es/dia-mundial-de-la-meditacion    /blog/dia-mundial-de-la-meditacion  301
+/es/el-mudra-cosmic                 /blog/el-mudra-cosmico              301
+/es/el-mudra-cosmico                /blog/el-mudra-cosmico              301
+/es/el-silencio                     /blog/el-silencio                   301
+/es/el-taoismo                      /blog/el-taoismo                    301
+/es/hishiryo                        /blog/hishiryo                      301
+/es/la-actitud-mental               /blog/la-actitud-mental             301
+/es/la-mirada                       /blog/la-mirada                     301
+/es/la-no-eleccio                   /blog/la-no-eleccion                301
+/es/la-no-eleccion                  /blog/la-no-eleccion                301
+/es/la-respiracion                  /blog/la-respiracion                301
+/es/mushotoku                       /blog/mushotoku                     301
+/es/postura                         /blog/postura                       301
+/es/category/*                      /blog                               301
+
+# --- Antiguas rutas en catalán en raíz -> nuevas rutas bajo /ca/... ---
+/contacto                           /ca/#horario-ubicacion              301
+/imatges                            /ca/galeria                         301
+/llinatge                           /ca/linaje                          301
+/politica-de-privacitat             /ca/privacidad                      301
+/vicente-gyoko-breva                /vicent-gyoko-breva                 301
+/ca/vicente-gyoko-breva             /ca/vicent-gyoko-breva              301
+
+# Práctica y subsecciones antiguas (CA)
+/sobre-la-practica-2                /ca/practica                        301
+/zen-2                              /ca/practica#zen                    301
+/soto-zen-2                         /ca/practica#soto-zen               301
+/zazen                              /ca/practica#zazen                  301
+/kinhin                             /ca/practica#kinhin                 301
+/tecnica-2                          /ca/practica#tecnica                301
+
+# Maestros del linaje antiguos (CA)
+/buda-sakyamuni                     /ca/linaje#sakyamuni                301
+/bodhidharma-2                      /ca/linaje#bodhidharma              301
+/dogen-2                            /ca/linaje#dogen                    301
+/kodo-sawaki                        /ca/linaje#sawaki                   301
+/taisen-deshimaru                   /ca/linaje#deshimaru                301
+/roland-yuno-rech                   /ca/linaje#rech                     301
+/lluis-nansen-salas                 /ca/linaje#nansen                   301
+
+# Recursos antiguos (CA)
+/textes                             /ca/recursos#textos                 301
+/sutres                             /ca/recursos#sutras                 301
+/mediateca-2                        /ca/recursos#mediateca              301
+
+# Artículos del blog antiguos en raíz sin /blog/ (CA)
+/dia-mundial-de-la-meditacio        /ca/blog/dia-mundial-de-la-meditacio 301
+/el-mudra-cosmic                    /ca/blog/el-mudra-cosmic            301
+/el-silenci                         /ca/blog/el-silenci                 301
+/el-taoisme                         /ca/blog/el-taoisme                 301
+/hishiryo                           /ca/blog/hishiryo                   301
+/lactitud-mental                    /ca/blog/lactitud-mental            301
+/la-mirada                          /ca/blog/la-mirada                  301
+/la-no-eleccio                      /ca/blog/la-no-eleccio              301
+/la-respiracio                      /ca/blog/la-respiracio              301
+/mushotoku                          /ca/blog/mushotoku                  301
+/postura                            /ca/blog/postura                    301
+/category/*                         /ca/blog                            301
+
+# --- Sitemaps y feeds antiguos de WordPress ---
+/sitemap_index.xml                  /sitemap-index.xml                  301
+/wp-sitemap.xml                     /sitemap-index.xml                  301
+/feed                               /rss.xml                            301
+/es/feed                            /rss.xml                            301

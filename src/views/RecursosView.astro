@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import InvitationStrip from '../components/InvitationStrip.astro';
+import type { Lang } from '../consts';
+import { RECURSOS_CONTENT } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = RECURSOS_CONTENT[lang];
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  mainId="recursos"
+>
+  <PageHeader kicker={t.kicker} title={t.title} lead={t.lead}>
+    <nav aria-label={t.jumpAriaLabel} class="flex flex-wrap items-center gap-sm pt-xs">
+      {
+        [
+          ['#textos', t.jumpTextos],
+          ['#sutras', t.jumpSutras],
+          ['#mediateca', t.jumpMediateca],
+        ].map(([href, label]) => (
+          <a
+            href={href}
+            class="inline-flex items-center px-md py-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-label-lg text-light-on-surface transition-colors"
+          >
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+  </PageHeader>
+
+  <!-- 1. Textos / Textes (Local PDFs) -->
+  <section
+    id="textos"
+    class="max-w-[1200px] mx-auto px-md md:px-xl py-xl md:py-2xl"
+  >
+    <div class="flex flex-col gap-lg md:gap-xl">
+      <div class="flex flex-col gap-xs max-w-2xl">
+        <span class="font-mono text-mono-sm text-light-secondary uppercase">
+          {t.textosKicker}
+        </span>
+        <h2 class="font-headline text-headline-lg text-light-on-surface">{t.textosTitle}</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          {t.textosLead}
+        </p>
+      </div>
+
+      <ul class="grid grid-cols-1 md:grid-cols-12 gap-md md:gap-lg items-stretch" role="list">
+        {
+          t.textos.map((item) => (
+            <li class={item.featured ? 'md:col-span-6' : 'md:col-span-4'}>
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group h-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary/40 overflow-hidden transition-colors duration-state-change flex flex-col justify-between"
+              >
+                <div class="p-lg flex flex-col gap-xs">
+                  <span class="font-mono text-mono-sm text-light-secondary uppercase">
+                    {item.meta}
+                  </span>
+                  <h3 class="font-headline text-headline-md text-light-on-surface">{item.title}</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">
+                    {item.description}
+                  </p>
+                </div>
+                <span class="w-full px-lg py-sm border-t border-light-outline-variant bg-light-primary/5 group-hover:bg-light-primary/10 transition-colors duration-state-change inline-flex items-center justify-center gap-xs font-label text-label-lg text-light-primary">
+                  <span>
+                    {t.openPdf}{' '}
+                    <span class="visually-hidden">
+                      {t.openPdfHiddenPrefix} {item.title}
+                    </span>
+                  </span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+                    open_in_new
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. Sutras / Sutres (Local PDFs) -->
+  <section id="sutras" class="bg-light-surface-container-low">
+    <div class="max-w-[1200px] mx-auto px-md md:px-xl py-xl md:py-2xl flex flex-col gap-lg md:gap-xl">
+      <div class="flex flex-col gap-xs max-w-2xl">
+        <span class="font-mono text-mono-sm text-light-secondary uppercase">
+          {t.sutrasKicker}
+        </span>
+        <h2 class="font-headline text-headline-lg text-light-on-surface">{t.sutrasTitle}</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          {t.sutrasLead}
+        </p>
+      </div>
+
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-md md:gap-lg items-stretch" role="list">
+        {
+          t.sutras.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group h-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary/40 overflow-hidden transition-colors duration-state-change flex flex-col justify-between"
+              >
+                <div class="p-lg flex flex-col gap-xs">
+                  <span class="font-mono text-mono-sm text-light-secondary uppercase tabular-nums">
+                    {item.meta}
+                  </span>
+                  <h3 class="font-headline text-headline-md text-light-on-surface">{item.title}</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">
+                    {item.description}
+                  </p>
+                </div>
+                <span class="w-full px-lg py-sm border-t border-light-outline-variant bg-light-primary/5 group-hover:bg-light-primary/10 transition-colors duration-state-change inline-flex items-center justify-center gap-xs font-label text-label-lg text-light-primary">
+                  <span>
+                    {t.openPdf}{' '}
+                    <span class="visually-hidden">
+                      {t.openPdfHiddenPrefix} {item.title}
+                    </span>
+                  </span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+                    open_in_new
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Mediateca -->
+  <section id="mediateca" class="max-w-[1200px] mx-auto px-md md:px-xl py-xl md:py-2xl">
+    <div class="flex flex-col gap-lg md:gap-xl">
+      <div class="flex flex-col gap-xs max-w-2xl">
+        <span class="font-mono text-mono-sm text-light-secondary uppercase">
+          {t.mediatecaKicker}
+        </span>
+        <h2 class="font-headline text-headline-lg text-light-on-surface">{t.mediatecaTitle}</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          {t.mediatecaLead}
+        </p>
+      </div>
+
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-md md:gap-lg items-stretch" role="list">
+        {
+          t.videos.map((video) => (
+            <li>
+              <a
+                href={video.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group h-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary/40 overflow-hidden transition-colors duration-state-change flex flex-col justify-between"
+              >
+                <div class="p-lg flex flex-col gap-xs">
+                  <span class="font-mono text-mono-sm text-light-secondary uppercase">
+                    {video.meta}
+                  </span>
+                  <h3 class="font-headline text-headline-md text-light-on-surface">
+                    {video.title}
+                  </h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">
+                    {video.description}
+                  </p>
+                </div>
+                <span class="w-full px-lg py-sm border-t border-light-outline-variant bg-light-primary/5 group-hover:bg-light-primary/10 transition-colors duration-state-change inline-flex items-center justify-center gap-xs font-label text-label-lg text-light-primary">
+                  <span>
+                    {t.watchVideo} <span class="visually-hidden">: {video.title}</span>
+                  </span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+                    open_in_new
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <InvitationStrip lang={lang} />
+</BaseLayout>

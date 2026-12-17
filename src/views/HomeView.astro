@@ -1,0 +1,329 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogCard from '../components/BlogCard.astro';
+import { DOJO_INFO, type Lang } from '../consts';
+import { HOME_CONTENT, localePath } from '../i18n/translations';
+import { getPostSlug, getPostsByLang } from '../lib/blog';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = HOME_CONTENT[lang];
+const dojo = DOJO_INFO[lang];
+
+const posts = (await getPostsByLang(lang)).slice(0, 3);
+
+const weeklyEventLd = {
+  '@type': 'Event',
+  name: `${t.heroTitle} (Zazen)`,
+  description: t.practiceLead,
+  inLanguage: lang === 'ca' ? 'ca-ES' : 'es-ES',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventSchedule: {
+    '@type': 'Schedule',
+    repeatFrequency: 'P1W',
+    byDay: 'https://schema.org/Tuesday',
+    startTime: '20:00',
+    scheduleTimezone: 'Europe/Madrid',
+  },
+  location: {
+    '@type': 'Place',
+    name: DOJO_INFO.venueName,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Calle Barrachina, 75',
+      addressLocality: 'Castellón de la Plana',
+      addressRegion: 'Castellón',
+      postalCode: '12006',
+      addressCountry: 'ES',
+    },
+  },
+  organizer: { '@id': 'https://dojozencastello.es/#organization' },
+  performer: {
+    '@type': 'Person',
+    '@id': 'https://dojozencastello.es/#vicent-gyoko-breva',
+    name: DOJO_INFO.contactPerson,
+    url: `https://dojozencastello.es${localePath(lang, '/vicent-gyoko-breva')}`,
+  },
+};
+---
+
+<BaseLayout lang={lang} mainId="inicio" jsonLd={weeklyEventLd}>
+  <!-- Full-Bleed Atmospheric Hero Banner (Bounded Height & Scrimmed) -->
+  <section class="relative w-full min-h-[380px] md:h-[460px] overflow-hidden bg-light-inverse-surface flex items-end md:items-stretch">
+    <img
+      src="/images/hero-zendo-sanctuary.webp"
+      alt={t.heroImgAlt}
+      width="1344"
+      height="756"
+      fetchpriority="high"
+      loading="eager"
+      class="absolute inset-0 w-full h-full object-cover object-[60%_35%] md:object-[center_35%]"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-light-on-surface/95 via-light-on-surface/75 to-light-on-surface/40 md:from-light-on-surface/85 md:via-light-on-surface/60 md:to-light-on-surface/20"
+    >
+    </div>
+    <div class="relative z-10 max-w-[1200px] mx-auto px-md md:px-xl py-xl md:py-0 w-full h-full flex flex-col justify-end md:justify-center gap-sm md:gap-md">
+      <span class="self-start inline-flex items-center px-sm py-[3px] rounded-sm bg-light-secondary text-light-on-secondary font-mono text-mono-sm uppercase tracking-wider">
+        {t.heroKicker}
+      </span>
+      <h1
+        id="main-heading"
+        tabindex="-1"
+        class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary max-w-3xl text-balance"
+      >
+        {t.heroTitle}
+      </h1>
+      <p class="font-body text-body-md md:text-body-lg text-light-inverse-on-surface max-w-xl text-pretty">
+        {t.heroLead}
+      </p>
+      <div class="flex flex-col sm:flex-row sm:items-center gap-sm md:gap-md pt-xs md:pt-sm">
+        <a
+          href="#horario-ubicacion"
+          class="w-full sm:w-auto inline-flex items-center justify-center px-lg py-sm rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change"
+        >
+          <span class="font-label text-label-lg">{t.heroPrimaryCta}</span>
+        </a>
+        <a
+          href={localePath(lang, '/practica')}
+          class="w-full sm:w-auto inline-flex items-center justify-center px-lg py-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change"
+        >
+          <span class="font-label text-label-lg">{t.heroSecondaryCta}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Practice Section: First Visit & How It Works -->
+  <section id="practica" class="max-w-[1200px] mx-auto px-md md:px-xl py-xl md:py-2xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden items-stretch">
+      <div class="lg:col-span-5 aspect-[4/3] lg:aspect-auto bg-light-surface-container overflow-hidden">
+        <img
+          src="/images/practice-zazen-group.webp"
+          alt={t.practiceImgAlt}
+          width="1152"
+          height="864"
+          loading="lazy"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <div class="lg:col-span-7 p-md md:p-xl flex flex-col justify-between gap-md md:gap-lg">
+        <div class="flex flex-col gap-xs md:gap-sm">
+          <span class="font-mono text-mono-sm text-light-secondary uppercase">
+            {t.practiceKicker}
+          </span>
+          <h2 class="font-headline text-headline-lg text-light-on-surface">
+            {t.practiceTitle}
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            {t.practiceLead}
+          </p>
+        </div>
+
+        <ul class="flex flex-col gap-md pt-md border-t border-light-outline-variant" role="list">
+          {
+            t.pillars.map((pillar) => (
+              <li class="flex items-start gap-sm">
+                <span
+                  class="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-xs"
+                  aria-hidden="true"
+                >
+                  {pillar.icon}
+                </span>
+                <div class="flex flex-col gap-xs">
+              <h3 class="font-title text-title-md text-light-on-surface">
+                {pillar.title}</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                    {pillar.body}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="flex flex-wrap items-center justify-between gap-sm md:gap-md pt-md border-t border-light-outline-variant">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase">
+            {t.practiceFootnote}
+          </span>
+          <a
+            href={localePath(lang, '/vicent-gyoko-breva')}
+            class="group inline-flex items-center gap-sm text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change"
+          >
+            <img
+              src="/images/vicent-gyoko-breva.webp"
+              alt={DOJO_INFO.contactPerson}
+              width="481"
+              height="497"
+              loading="lazy"
+              class="w-7 h-7 rounded-full object-cover object-top border border-light-outline-variant shrink-0"
+            />
+            <span class="font-body text-body-sm text-light-on-surface-variant">
+              {t.practiceGuidePrefix}{' '}
+              <strong class="font-semibold text-light-on-surface group-hover:text-light-primary underline decoration-light-outline-variant group-hover:decoration-light-primary underline-offset-4 transition-colors">
+                {DOJO_INFO.contactPerson}
+              </strong>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule, Location & Center Map Section -->
+  <section id="horario-ubicacion" class="max-w-[1200px] mx-auto px-md md:px-xl pb-xl md:pb-2xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden items-stretch">
+      <div class="lg:col-span-5 p-md md:p-xl flex flex-col justify-between gap-md md:gap-lg lg:border-r border-light-outline-variant">
+        <div class="flex flex-col gap-xs">
+          <span class="font-mono text-mono-sm text-light-secondary uppercase">
+            {t.scheduleKicker}
+          </span>
+          <h2 class="font-headline text-headline-lg text-light-on-surface">
+            {t.scheduleTitle}
+          </h2>
+        </div>
+
+        <div class="flex flex-col gap-md md:gap-lg">
+          <div class="flex items-start gap-sm md:gap-md">
+            <span
+              class="material-symbols-outlined text-title-lg text-light-secondary shrink-0 mt-xs"
+              aria-hidden="true"
+            >
+              schedule
+            </span>
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase">
+                {t.scheduleLabel}
+              </span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums">
+                {dojo.scheduleShort}
+              </span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">
+                {dojo.scheduleNote}
+              </span>
+            </div>
+          </div>
+
+          <div class="pt-md border-t border-light-outline-variant flex items-start gap-sm md:gap-md">
+            <span
+              class="material-symbols-outlined text-title-lg text-light-primary shrink-0 mt-xs"
+              aria-hidden="true"
+            >
+              location_on
+            </span>
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase">
+                {t.venueLabel}
+              </span>
+              <span class="font-title text-title-md text-light-on-surface">
+                {DOJO_INFO.venueName}
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">
+                {dojo.address}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-md border-t border-light-outline-variant flex items-center">
+          <a
+            href={dojo.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-xs px-lg py-sm rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span class="font-label text-label-lg">{t.contactCta}</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Static OpenStreetMap of Castellón centered on C/ Barrachina, 75 (0 cookies, 0 external requests) -->
+      <div class="lg:col-span-7 relative h-[220px] lg:h-auto lg:min-h-[280px] border-t lg:border-t-0 border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+        <img
+          src="/images/mapa-dojo-castellon.webp"
+          alt={t.mapAriaLabel}
+          width="768"
+          height="408"
+          loading="lazy"
+          class="w-full h-full object-cover object-center"
+        />
+
+        <!-- Centered Dojo Pin -->
+        <div
+          class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
+          aria-hidden="true"
+        >
+          <span class="mb-xs px-sm py-[2px] rounded-sm bg-light-surface-container-lowest/95 border border-light-outline-variant shadow-sm font-label text-label-sm text-light-on-surface whitespace-nowrap">
+            {DOJO_INFO.venueName}
+          </span>
+          <span class="relative flex items-center justify-center">
+            <span class="absolute w-10 h-10 rounded-full bg-light-primary/20"></span>
+            <span class="relative w-4 h-4 rounded-full bg-light-primary border-2 border-light-on-primary shadow"></span>
+          </span>
+        </div>
+
+        <span class="absolute bottom-xs right-sm px-xs py-[1px] rounded-sm bg-light-surface/85 font-mono text-[10px] text-light-on-surface-variant">
+          © OpenStreetMap
+        </span>
+
+        <a
+          href={DOJO_INFO.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="absolute bottom-md left-md md:bottom-xl md:left-xl bg-light-surface-container-lowest border border-light-outline-variant rounded-sm px-md py-sm inline-flex items-center gap-xs font-label text-label-lg text-light-primary hover:bg-light-surface-container transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+            location_on
+          </span>
+          <span>{t.openMapsCta}</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+            open_in_new
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Blog Articles (.md Content Collection) -->
+  <section id="blog-reciente" class="bg-light-surface-container-low border-t border-light-outline-variant">
+    <div class="max-w-[1200px] mx-auto px-md md:px-xl py-xl md:py-2xl">
+      <div class="flex items-end justify-between gap-sm md:gap-lg mb-md md:mb-xl">
+        <div class="flex flex-col gap-xs">
+          <span class="font-mono text-mono-sm text-light-secondary uppercase">{t.blogKicker}</span>
+          <h2 class="font-headline text-headline-md md:text-headline-lg text-light-on-surface">
+            {t.blogTitle}
+          </h2>
+        </div>
+        <a
+          href={localePath(lang, '/blog')}
+          class="inline-flex items-center font-label text-label-lg text-light-primary hover:underline shrink-0"
+        >
+          {t.blogViewAll}
+        </a>
+      </div>
+
+      <ul class="grid grid-cols-1 md:grid-cols-3 gap-sm md:gap-lg items-stretch" role="list">
+        {
+          posts.map((post) => (
+            <li>
+              <BlogCard
+                lang={lang}
+                slug={getPostSlug(post.id)}
+                title={post.data.title}
+                description={post.data.description}
+                pubDate={post.data.pubDate}
+                tags={post.data.tags}
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

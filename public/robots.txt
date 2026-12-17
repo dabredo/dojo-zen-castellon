@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# Motores de respuesta e IA (GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://dojozencastello.es/sitemap-index.xml

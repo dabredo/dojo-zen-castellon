@@ -1,0 +1,198 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { DOJO_INFO, SITE_DESCRIPTIONS, SITE_TITLE, type Lang } from '../consts';
+import { UI_STRINGS, getLocaleHrefs, localePath } from '../i18n/translations';
+import '../styles/global.css';
+
+interface Props {
+  lang?: Lang;
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  noindex?: boolean;
+  mainId?: string;
+  alternateHref?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  lang = 'es',
+  title,
+  ogImage = '/images/og-hero-zendo.jpg',
+  ogType = 'website',
+  publishedTime,
+  noindex = false,
+  mainId = 'contenido-principal',
+  alternateHref,
+  jsonLd,
+} = Astro.props;
+
+const ui = UI_STRINGS[lang];
+const description = Astro.props.description ?? SITE_DESCRIPTIONS[lang];
+
+const fullTitle = title
+  ? `${title} — ${SITE_TITLE}`
+  : `${SITE_TITLE} — ${ui.siteSubtitle}`;
+
+const siteOrigin = Astro.site ?? new URL('https://dojozencastello.es');
+const pathname = Astro.url.pathname;
+const canonicalURL = new URL(pathname, siteOrigin);
+const ogImageURL = new URL(ogImage, siteOrigin);
+
+const { es: esPath, ca: caPath } = getLocaleHrefs(pathname, lang, alternateHref);
+const rssPath = lang === 'ca' ? 'ca/rss.xml' : 'rss.xml';
+
+const orgId = 'https://dojozencastello.es/#organization';
+const websiteId = 'https://dojozencastello.es/#website';
+
+const baseGraph: Record<string, unknown>[] = [
+  {
+    '@type': ['Organization', 'LocalBusiness'],
+    '@id': orgId,
+    name: SITE_TITLE,
+    alternateName: 'Dojo Zen Castellón',
+    url: 'https://dojozencastello.es/',
+    logo: 'https://dojozencastello.es/images/logo-dojo-zen-castello.png',
+    image: 'https://dojozencastello.es/images/og-hero-zendo.jpg',
+    description: SITE_DESCRIPTIONS[lang],
+    email: 'dojozencastello@gmail.com',
+    telephone: '+34609116097',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Calle Barrachina, 75',
+      addressLocality: 'Castellón de la Plana',
+      addressRegion: 'Castellón',
+      postalCode: '12006',
+      addressCountry: 'ES',
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 39.981946,
+      longitude: -0.0493549,
+    },
+    hasMap: DOJO_INFO.mapsUrl,
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: 'https://schema.org/Tuesday',
+        opens: '19:50',
+        closes: '21:30',
+      },
+    ],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: 'https://dojozencastello.es/',
+    name: SITE_TITLE,
+    inLanguage: ['es-ES', 'ca-ES'],
+    publisher: { '@id': orgId },
+  },
+];
+
+const isHome = pathname === '/' || pathname === '/ca' || pathname === '/ca/';
+if (!isHome && !noindex && title) {
+  const homeUrl = new URL(localePath(lang, '/'), siteOrigin).toString();
+  baseGraph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: ui.nav.home,
+        item: homeUrl,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: title,
+        item: canonicalURL.toString(),
+      },
+    ],
+  });
+}
+
+if (jsonLd) {
+  const extras = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
+  baseGraph.push(...extras);
+}
+
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': baseGraph,
+});
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#15382C" />
+    <link rel="canonical" href={canonicalURL} />
+    {
+      !noindex && (
+        <>
+          <link rel="alternate" hreflang="es" href={new URL(esPath, siteOrigin)} />
+          <link rel="alternate" hreflang="ca" href={new URL(caPath, siteOrigin)} />
+          <link rel="alternate" hreflang="x-default" href={new URL(esPath, siteOrigin)} />
+        </>
+      )
+    }
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${SITE_TITLE} — Blog (${lang.toUpperCase()})`}
+      href={new URL(rssPath, siteOrigin)}
+    />
+
+    <!-- Open Graph & Twitter -->
+    <meta property="og:site_name" content={SITE_TITLE} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={lang === 'ca' ? 'ca_ES' : 'es_ES'} />
+    <meta property="og:locale:alternate" content={lang === 'ca' ? 'es_ES' : 'ca_ES'} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageURL} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    {!noindex && <script type="application/ld+json" set:html={structuredData} />}
+
+    <!-- Fonts & Material Symbols -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=air,chat,chevron_left,chevron_right,close,directions_walk,location_on,menu,open_in_new,psychology,schedule,self_improvement&display=block"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <a href="#main-heading" class="skip-link visually-hidden">
+      {ui.skipToContent}
+    </a>
+    <div class="min-h-screen flex flex-col">
+      <Header lang={lang} alternateHref={alternateHref} />
+      <main id={mainId} class="flex-1">
+        <slot />
+      </main>
+      <Footer lang={lang} alternateHref={alternateHref} />
+    </div>
+  </body>
+</html>

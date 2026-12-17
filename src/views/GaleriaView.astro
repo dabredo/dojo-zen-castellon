@@ -1,0 +1,320 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import InvitationStrip from '../components/InvitationStrip.astro';
+import type { Lang } from '../consts';
+import { GALERIA_CONTENT } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = GALERIA_CONTENT[lang];
+
+const dic2025 = [
+  { src: '/images/galeria-dic2025-1.jpg', alt: t.dicAlts[0], width: 1024, height: 768 },
+  { src: '/images/galeria-dic2025-2.jpg', alt: t.dicAlts[1], width: 768, height: 1024 },
+  { src: '/images/galeria-dic2025-3.jpg', alt: t.dicAlts[2], width: 768, height: 1024 },
+  { src: '/images/galeria-dic2025-4.jpg', alt: t.dicAlts[3], width: 1024, height: 768 },
+];
+
+const oct2025 = [
+  { src: '/images/galeria-oct2025-1.webp', alt: t.octAlts[0], width: 1024, height: 768 },
+  { src: '/images/galeria-oct2025-2.webp', alt: t.octAlts[1], width: 1024, height: 768 },
+  { src: '/images/galeria-oct2025-3.webp', alt: t.octAlts[2], width: 1024, height: 768 },
+  { src: '/images/galeria-oct2025-4.webp', alt: t.octAlts[3], width: 1024, height: 768 },
+  { src: '/images/galeria-oct2025-5.webp', alt: t.octAlts[4], width: 1024, height: 768 },
+  { src: '/images/galeria-oct2025-6.webp', alt: t.octAlts[5], width: 1024, height: 768 },
+  { src: '/images/galeria-oct2025-7.webp', alt: t.octAlts[6], width: 768, height: 1024 },
+  { src: '/images/galeria-oct2025-8.webp', alt: t.octAlts[7], width: 768, height: 1024 },
+  { src: '/images/galeria-oct2025-9.webp', alt: t.octAlts[8], width: 768, height: 1024 },
+  { src: '/images/galeria-oct2025-10.webp', alt: t.octAlts[9], width: 768, height: 1024 },
+  { src: '/images/galeria-oct2025-11.webp', alt: t.octAlts[10], width: 768, height: 1024 },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  mainId="galeria"
+>
+  <PageHeader kicker={t.kicker} title={t.title} lead={t.lead}>
+    <nav aria-label={t.jumpAriaLabel} class="flex flex-wrap items-center gap-sm pt-xs">
+      {
+        [
+          ['#diciembre-2025', t.pillDic],
+          ['#octubre-2025', t.pillOct],
+          ['#ango-2023', t.pillAngo],
+        ].map(([href, label]) => (
+          <a
+            href={href}
+            class="inline-flex items-center px-md py-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-label-lg text-light-on-surface transition-colors"
+          >
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+  </PageHeader>
+
+  <!-- Album 1: 21 de diciembre de 2025 -->
+  <section
+    id="diciembre-2025"
+    class="max-w-[1200px] mx-auto px-md md:px-xl py-xl md:py-2xl border-b border-light-outline-variant"
+  >
+    <div class="flex flex-col gap-lg md:gap-xl">
+      <div class="flex flex-col gap-xs max-w-2xl">
+        <span class="font-mono text-mono-sm text-light-secondary uppercase tabular-nums">
+          {t.dicMeta}
+        </span>
+        <h2 class="font-headline text-headline-lg text-light-on-surface">
+          {t.dicTitle}
+        </h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          {t.dicLead}
+        </p>
+      </div>
+
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md items-stretch" role="list">
+        {
+          dic2025.map((photo) => (
+            <li class="aspect-[4/3] rounded-sm overflow-hidden border border-light-outline-variant bg-light-surface-container">
+              <button
+                type="button"
+                data-gallery-item
+                data-src={photo.src}
+                data-alt={photo.alt}
+                aria-label={photo.alt}
+                class="group w-full h-full block cursor-zoom-in focus-visible:outline-offset-[-2px]"
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                  class="w-full h-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.03]"
+                />
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Album 2: 21 de octubre de 2025 -->
+  <section id="octubre-2025" class="bg-light-surface-container-low border-b border-light-outline-variant">
+    <div class="max-w-[1200px] mx-auto px-md md:px-xl py-xl md:py-2xl flex flex-col gap-lg md:gap-xl">
+      <div class="flex flex-col gap-xs max-w-2xl">
+        <span class="font-mono text-mono-sm text-light-secondary uppercase tabular-nums">
+          {t.octMeta}
+        </span>
+        <h2 class="font-headline text-headline-lg text-light-on-surface">
+          {t.octTitle}
+        </h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          {t.octLead}
+        </p>
+      </div>
+
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md items-stretch" role="list">
+        {
+          oct2025.map((photo) => (
+            <li class="aspect-[4/3] rounded-sm overflow-hidden border border-light-outline-variant bg-light-surface-container">
+              <button
+                type="button"
+                data-gallery-item
+                data-src={photo.src}
+                data-alt={photo.alt}
+                aria-label={photo.alt}
+                class="group w-full h-full block cursor-zoom-in focus-visible:outline-offset-[-2px]"
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                  class="w-full h-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.03]"
+                />
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Album 3: Ango 2023 -->
+  <section id="ango-2023" class="max-w-[1200px] mx-auto px-md md:px-xl py-xl md:py-2xl">
+    <div class="flex flex-col gap-lg md:gap-xl">
+      <div class="flex flex-col gap-xs max-w-2xl">
+        <span class="font-mono text-mono-sm text-light-secondary uppercase tabular-nums">
+          {t.angoMeta}
+        </span>
+        <h2 class="font-headline text-headline-lg text-light-on-surface">
+          {t.angoTitle}
+        </h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          {t.angoLead}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-md">
+        <div class="md:col-span-6 aspect-[4/3] rounded-sm overflow-hidden border border-light-outline-variant bg-light-surface-container">
+          <button
+            type="button"
+            data-gallery-item
+            data-src="/images/galeria-ango2023.jpg"
+            data-alt={t.angoAlt}
+            aria-label={t.angoAlt}
+            class="group w-full h-full block cursor-zoom-in focus-visible:outline-offset-[-2px]"
+          >
+            <img
+              src="/images/galeria-ango2023.jpg"
+              alt={t.angoAlt}
+              width="1017"
+              height="763"
+              loading="lazy"
+              class="w-full h-full object-cover object-top transition-transform duration-200 ease-out group-hover:scale-[1.03]"
+            />
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <InvitationStrip lang={lang} />
+
+  <dialog
+    id="gallery-lightbox"
+    closedby="any"
+    aria-label={t.lightboxLabel}
+    class="gallery-lightbox max-w-[min(96vw,1100px)] w-fit max-h-[92dvh] m-auto p-0 border border-light-outline-variant/30 rounded-sm bg-light-on-surface text-light-on-primary shadow-2xl overflow-hidden"
+  >
+    <div class="flex items-center justify-between gap-md px-md py-sm border-b border-light-on-primary/15">
+      <span id="lightbox-counter" class="font-mono text-mono-sm text-light-on-primary/80 tabular-nums"></span>
+      <form method="dialog">
+        <button
+          type="submit"
+          autofocus
+          aria-label={t.lightboxClose}
+          class="inline-flex items-center justify-center w-9 h-9 rounded-sm text-light-on-primary/85 hover:text-light-on-primary hover:bg-light-on-primary/10 focus-visible:outline-light-on-primary transition-colors"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </form>
+    </div>
+
+    <div class="relative flex items-center justify-center bg-black/40">
+      <button
+        id="lightbox-prev"
+        type="button"
+        aria-label={t.lightboxPrev}
+        class="absolute left-sm z-10 inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-on-surface/75 text-light-on-primary hover:bg-light-on-surface focus-visible:outline-light-on-primary transition-colors"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+      </button>
+
+      <img
+        id="lightbox-img"
+        src=""
+        alt=""
+        class="max-w-full max-h-[82dvh] w-auto h-auto object-contain select-none"
+      />
+
+      <button
+        id="lightbox-next"
+        type="button"
+        aria-label={t.lightboxNext}
+        class="absolute right-sm z-10 inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-on-surface/75 text-light-on-primary hover:bg-light-on-surface focus-visible:outline-light-on-primary transition-colors"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+      </button>
+    </div>
+  </dialog>
+</BaseLayout>
+
+<style>
+  .gallery-lightbox[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gallery-lightbox:modal {
+    overscroll-behavior: contain;
+  }
+
+  .gallery-lightbox::backdrop {
+    background-color: rgb(26 28 27 / 0.85);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#gallery-lightbox');
+  const img = document.querySelector<HTMLImageElement>('#lightbox-img');
+  const counter = document.querySelector<HTMLElement>('#lightbox-counter');
+  const prevBtn = document.querySelector<HTMLButtonElement>('#lightbox-prev');
+  const nextBtn = document.querySelector<HTMLButtonElement>('#lightbox-next');
+  const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-gallery-item]'));
+
+  if (dialog && img && counter && prevBtn && nextBtn && triggers.length > 0) {
+    let activeTriggers = triggers;
+    let currentIndex = 0;
+
+    const showAt = (index: number) => {
+      currentIndex = (index + activeTriggers.length) % activeTriggers.length;
+      const item = activeTriggers[currentIndex];
+      img.src = item.dataset.src ?? '';
+      img.alt = item.dataset.alt ?? '';
+      counter.textContent = `${currentIndex + 1} / ${activeTriggers.length}`;
+    };
+
+    triggers.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const section = btn.closest('section');
+        activeTriggers = section
+          ? Array.from(section.querySelectorAll<HTMLButtonElement>('[data-gallery-item]'))
+          : triggers;
+        const hasMultiple = activeTriggers.length > 1;
+        prevBtn.hidden = !hasMultiple;
+        nextBtn.hidden = !hasMultiple;
+        showAt(activeTriggers.indexOf(btn));
+        dialog.showModal();
+      });
+    });
+
+    prevBtn.addEventListener('click', () => showAt(currentIndex - 1));
+    nextBtn.addEventListener('click', () => showAt(currentIndex + 1));
+
+    dialog.addEventListener('keydown', (e) => {
+      if (activeTriggers.length <= 1) return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        showAt(currentIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        showAt(currentIndex + 1);
+      }
+    });
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e: PointerEvent) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = outside(e);
+      });
+      dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && outside(e)) dialog.close();
+      });
+    }
+  }
+</script>

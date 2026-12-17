@@ -1,0 +1,26 @@
+---
+import type { Lang } from '../consts';
+import { UI_STRINGS, localePath } from '../i18n/translations';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const ui = UI_STRINGS[lang];
+const targetHref = `${localePath(lang, '/')}#horario-ubicacion`;
+---
+
+<section class="bg-light-surface-container-low border-t border-light-outline-variant">
+  <div class="max-w-[1200px] mx-auto px-md md:px-xl py-xl flex flex-col md:flex-row md:items-center justify-between gap-md md:gap-lg">
+    <h2 class="font-headline text-headline-md text-light-on-surface">
+      {ui.invitationDefaultHeading}
+    </h2>
+    <a
+      href={targetHref}
+      class="shrink-0 inline-flex items-center justify-center px-lg py-sm rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change font-label text-label-lg"
+    >
+      {ui.invitationDefaultCta}
+    </a>
+  </div>
+</section>

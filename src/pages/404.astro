@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout
+  lang="es"
+  title="Página no encontrada (404)"
+  description="La página que buscas no existe o ha cambiado de dirección."
+  noindex={true}
+  alternateHref="/ca/"
+  mainId="error-404"
+>
+  <PageHeader
+    kicker="Error 404"
+    title="Página no encontrada"
+    lead="La dirección que has abierto no existe o ha cambiado. Puedes volver al inicio en español o en catalán:"
+  />
+
+  <section class="max-w-[1200px] mx-auto px-md md:px-xl py-xl md:py-2xl">
+    <div class="flex flex-wrap items-center gap-md">
+      <a
+        href="/"
+        class="inline-flex items-center justify-center px-lg py-sm rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors font-label text-label-lg"
+      >
+        Ir al inicio (Español)
+      </a>
+      <a
+        href="/ca/"
+        lang="ca"
+        class="inline-flex items-center justify-center px-lg py-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors font-label text-label-lg"
+      >
+        Anar a l’inici (Català)
+      </a>
+    </div>
+  </section>
+</BaseLayout>

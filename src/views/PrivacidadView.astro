@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import type { Lang } from '../consts';
+import { PRIVACIDAD_CONTENT } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = PRIVACIDAD_CONTENT[lang];
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  noindex={true}
+  mainId="privacidad"
+>
+  <PageHeader kicker={t.kicker} title={t.title} narrow />
+
+  <section class="max-w-[760px] mx-auto px-md md:px-xl py-xl md:py-2xl">
+    <div class="prose prose-zen max-w-none font-body text-body-md leading-relaxed prose-headings:font-headline">
+      <p>{t.intro}</p>
+      {
+        t.sections.map((section) => (
+          <>
+            <h2>{section.heading}</h2>
+            <p>{section.body}</p>
+          </>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

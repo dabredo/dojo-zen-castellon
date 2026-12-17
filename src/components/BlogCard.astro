@@ -1,0 +1,50 @@
+---
+import type { Lang } from '../consts';
+import { UI_STRINGS, formatDate, localePath } from '../i18n/translations';
+
+interface Props {
+  lang?: Lang;
+  slug: string;
+  title: string;
+  description: string;
+  pubDate: Date;
+  tags?: string[];
+}
+
+const { lang = 'es', slug, title, description, pubDate, tags = [] } = Astro.props;
+const ui = UI_STRINGS[lang];
+
+const formattedDate = formatDate(pubDate);
+---
+
+<a
+  href={localePath(lang, `/blog/${slug}`)}
+  class="group h-full flex flex-col justify-between rounded-sm border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary/40 overflow-hidden transition-colors duration-state-change ease-state-change"
+>
+  <div class="p-md md:p-lg flex flex-col gap-xs md:gap-sm">
+    <div class="flex flex-wrap items-center justify-between gap-xs">
+      <time
+        datetime={pubDate.toISOString().slice(0, 10)}
+        class="font-mono text-mono-sm text-light-secondary tabular-nums"
+      >
+        {formattedDate}
+      </time>
+      {
+        tags.length > 0 && (
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">
+            {tags[0]}
+          </span>
+        )
+      }
+    </div>
+    <h3 class="font-headline text-headline-md text-light-on-surface">{title}</h3>
+    <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+      {description}
+    </p>
+  </div>
+  <span class="w-full px-md md:px-lg py-sm border-t border-light-outline-variant bg-light-primary/5 group-hover:bg-light-primary/10 transition-colors duration-state-change ease-state-change inline-flex items-center justify-center gap-xs font-label text-label-lg text-light-primary">
+    <span>
+      {ui.readArticle} <span class="visually-hidden">{ui.readAboutHidden} {title}</span>
+    </span>
+  </span>
+</a>

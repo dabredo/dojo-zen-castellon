@@ -1,0 +1,65 @@
+---
+import type { Lang } from '../consts';
+import { UI_STRINGS, getLocaleHrefs, localePath } from '../i18n/translations';
+
+interface Props {
+  lang?: Lang;
+  alternateHref?: string;
+}
+
+const { lang = 'es', alternateHref } = Astro.props;
+const ui = UI_STRINGS[lang];
+
+const { es: esHref, ca: caHref } = getLocaleHrefs(Astro.url.pathname, lang, alternateHref);
+---
+
+<footer class="bg-light-tertiary/10 border-t border-light-outline-variant">
+  <div class="max-w-[1200px] mx-auto px-md md:px-xl py-lg flex flex-col md:flex-row md:items-center justify-between gap-sm md:gap-lg">
+    <div class="flex flex-col md:flex-row md:items-center gap-xs md:gap-md">
+      <span class="font-headline text-title-md text-light-on-surface">Dojo Zen Castelló</span>
+      <span class="font-body text-body-sm text-light-on-surface-variant">
+        {ui.footerTagline}
+      </span>
+    </div>
+
+    <div class="flex items-center justify-between md:justify-end gap-lg pt-sm md:pt-0 border-t md:border-t-0 border-light-outline-variant">
+      <a
+        href={localePath(lang, '/privacidad')}
+        class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change"
+      >
+        {ui.footerPrivacy}
+      </a>
+      <div class="flex items-center gap-sm">
+        <a
+          href={caHref}
+          hreflang="ca"
+          lang="ca"
+          aria-current={lang === 'ca' ? 'true' : undefined}
+          class:list={[
+            'font-label text-label-sm transition-colors duration-state-change ease-state-change',
+            lang === 'ca'
+              ? 'text-light-primary'
+              : 'text-light-on-surface-variant hover:text-light-on-surface',
+          ]}
+        >
+          Català
+        </a>
+        <span class="text-light-outline-variant" aria-hidden="true">/</span>
+        <a
+          href={esHref}
+          hreflang="es"
+          lang="es"
+          aria-current={lang === 'es' ? 'true' : undefined}
+          class:list={[
+            'font-label text-label-sm transition-colors duration-state-change ease-state-change',
+            lang === 'es'
+              ? 'text-light-primary'
+              : 'text-light-on-surface-variant hover:text-light-on-surface',
+          ]}
+        >
+          Español
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

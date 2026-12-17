@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import InvitationStrip from '../components/InvitationStrip.astro';
+import type { Lang } from '../consts';
+import { PRACTICA_CONTENT } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = PRACTICA_CONTENT[lang];
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  mainId="practica"
+>
+  <PageHeader kicker={t.kicker} title={t.title} lead={t.lead}>
+    <nav aria-label={t.jumpAriaLabel} class="flex flex-wrap items-center gap-sm pt-xs md:pt-sm">
+      {
+        [
+          ['#zen', 'Zen'],
+          ['#soto-zen', 'Soto Zen'],
+          ['#zazen', 'Zazen'],
+          ['#kinhin', 'Kinhin'],
+          ['#tecnica', t.jumpTecnica],
+        ].map(([href, label]) => (
+          <a
+            href={href}
+            class="inline-flex items-center px-md py-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-label-lg text-light-on-surface transition-colors"
+          >
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+  </PageHeader>
+
+  <!-- 01 Zen & 02 Soto Zen -->
+  <section class="max-w-[1200px] mx-auto px-md md:px-xl py-xl md:py-2xl border-b border-light-outline-variant">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-lg md:gap-xl items-stretch">
+      <article
+        id="zen"
+        class="p-lg md:p-xl rounded-sm border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-md"
+      >
+        <span class="font-mono text-mono-sm text-light-secondary uppercase">{t.zenKicker}</span>
+        <h2 class="font-headline text-headline-lg text-light-on-surface">{t.zenTitle}</h2>
+        {
+          t.zenParagraphs.map((p) => (
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty leading-relaxed">
+              {p}
+            </p>
+          ))
+        }
+      </article>
+
+      <article
+        id="soto-zen"
+        class="p-lg md:p-xl rounded-sm border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-md"
+      >
+        <span class="font-mono text-mono-sm text-light-secondary uppercase">{t.sotoKicker}</span>
+        <h2 class="font-headline text-headline-lg text-light-on-surface">{t.sotoTitle}</h2>
+        {
+          t.sotoParagraphs.map((p) => (
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty leading-relaxed">
+              {p}
+            </p>
+          ))
+        }
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 Zazen -->
+  <section
+    id="zazen"
+    class="max-w-[1200px] mx-auto px-md md:px-xl py-xl md:py-2xl border-b border-light-outline-variant"
+  >
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg md:gap-xl items-center">
+      <div class="lg:col-span-5 aspect-[4/3] rounded-sm overflow-hidden border border-light-outline-variant bg-light-surface-container">
+        <img
+          src="/images/practice-zazen-posture.webp"
+          alt={t.zazenImgAlt}
+          width="1152"
+          height="864"
+          loading="lazy"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <div class="lg:col-span-7 flex flex-col gap-md">
+        <span class="font-mono text-mono-sm text-light-secondary uppercase">
+          {t.zazenKicker}
+        </span>
+        <h2 class="font-headline text-headline-lg text-light-on-surface">{t.zazenTitle}</h2>
+        {
+          t.zazenParagraphs.map((p) => (
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty leading-relaxed">
+              {p}
+            </p>
+          ))
+        }
+        <blockquote class="p-md rounded-sm border-l-2 border-light-primary bg-light-surface-container-low font-body text-body-sm text-light-on-surface italic">
+          {t.zazenQuote}
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Kinhin -->
+  <section
+    id="kinhin"
+    class="max-w-[1200px] mx-auto px-md md:px-xl py-xl md:py-2xl border-b border-light-outline-variant"
+  >
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg md:gap-xl items-center">
+      <div class="lg:col-span-7 flex flex-col gap-md order-2 lg:order-1">
+        <span class="font-mono text-mono-sm text-light-secondary uppercase">
+          {t.kinhinKicker}
+        </span>
+        <h2 class="font-headline text-headline-lg text-light-on-surface">{t.kinhinTitle}</h2>
+        {
+          t.kinhinParagraphs.map((p) => (
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty leading-relaxed">
+              {p}
+            </p>
+          ))
+        }
+      </div>
+
+      <div class="lg:col-span-5 aspect-[4/3] rounded-sm overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest order-1 lg:order-2">
+        <img
+          src="/images/var-kinhin-walking.webp"
+          alt={t.kinhinImgAlt}
+          width="1152"
+          height="864"
+          loading="lazy"
+          class="w-full h-full object-contain"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Técnica (3 Pillars + Posture Diagram) -->
+  <section id="tecnica">
+    <div class="max-w-[1200px] mx-auto px-md md:px-xl py-xl md:py-2xl flex flex-col gap-lg md:gap-xl">
+      <div class="flex flex-col gap-xs max-w-2xl">
+        <span class="font-mono text-mono-sm text-light-secondary uppercase">
+          {t.tecnicaKicker}
+        </span>
+        <h2 class="font-headline text-headline-lg text-light-on-surface">
+          {t.tecnicaTitle}
+        </h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">
+          {t.tecnicaLead}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg md:gap-xl items-center">
+        <div class="lg:col-span-5 aspect-[4/3] rounded-sm overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+          <img
+            src="/images/tecnica-postura-zazen.webp"
+            alt={t.tecnicaImgAlt}
+            width="1152"
+            height="864"
+            loading="lazy"
+            class="w-full h-full object-contain"
+          />
+        </div>
+
+        <ol class="lg:col-span-7 flex flex-col gap-md" role="list">
+          {
+            t.tecnicaPillars.map((pillar) => (
+              <li class="flex flex-col p-md md:p-lg rounded-sm border border-light-outline-variant bg-light-surface-container-lowest gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <h3 class="font-headline text-headline-md text-light-on-surface">{pillar.title}</h3>
+                  <span
+                    class="material-symbols-outlined text-title-lg text-light-primary shrink-0"
+                    aria-hidden="true"
+                  >
+                    {pillar.icon}
+                  </span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  {pillar.body}
+                </p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <InvitationStrip lang={lang} />
+</BaseLayout>

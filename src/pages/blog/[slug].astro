@@ -1,0 +1,18 @@
+---
+import { buildBlogStaticPaths } from '../../lib/blog';
+import BlogPostView from '../../views/BlogPostView.astro';
+
+export async function getStaticPaths() {
+  return buildBlogStaticPaths('es');
+}
+
+const { post, prevPost, nextPost, alternateHref } = Astro.props;
+---
+
+<BlogPostView
+  lang="es"
+  post={post}
+  prevPost={prevPost}
+  nextPost={nextPost}
+  alternateHref={alternateHref}
+/>

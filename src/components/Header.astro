@@ -1,0 +1,169 @@
+---
+import type { Lang } from '../consts';
+import { UI_STRINGS, getLocaleHrefs, localePath } from '../i18n/translations';
+
+interface Props {
+  lang?: Lang;
+  alternateHref?: string;
+}
+
+const { lang = 'es', alternateHref } = Astro.props;
+const ui = UI_STRINGS[lang];
+
+// Ignore trailing slashes so '/ca' and '/ca/' compare equal.
+const trimSlash = (path: string) => path.replace(/\/+$/, '') || '/';
+const current = trimSlash(Astro.url.pathname);
+
+const homeHref = localePath(lang, '/');
+const isActive = (href: string) => {
+  const target = trimSlash(href);
+  return current === target || (href !== homeHref && current.startsWith(`${target}/`));
+};
+
+const navItems = (
+  [
+    ['/', 'home'],
+    ['/practica', 'practice'],
+    ['/linaje', 'lineage'],
+    ['/recursos', 'resources'],
+    ['/galeria', 'gallery'],
+    ['/blog', 'blog'],
+  ] as const
+).map(([path, key]) => ({ href: localePath(lang, path), label: ui.nav[key] }));
+
+const localeHrefs = getLocaleHrefs(Astro.url.pathname, lang, alternateHref);
+const languages = (['es', 'ca'] as const).map((code) => ({
+  code,
+  href: localeHrefs[code],
+  active: code === lang,
+}));
+---
+
+<header class="site-header is-wide sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+  <div class="header-inner max-w-[1200px] mx-auto px-md md:px-xl h-14 md:h-16 flex items-center justify-between gap-sm md:gap-lg">
+    <!-- Brand -->
+    <a href={homeHref} class="flex items-center gap-sm text-light-on-surface rounded-sm">
+      <img
+        src="/images/logo-dojo-zen-castello-sm.webp"
+        alt={ui.logoAlt}
+        width="128"
+        height="128"
+        class="w-9 h-9 md:w-10 md:h-10 object-contain mix-blend-multiply shrink-0"
+      />
+      <span class="font-headline text-title-md md:text-title-lg text-light-on-surface">
+        Dojo Zen Castelló
+      </span>
+    </a>
+
+    <!-- Single Semantic Primary Navigation (inline when wide, native popover when narrow) -->
+    <nav class="site-nav flex items-center" aria-label={ui.navAriaLabel}>
+      <button
+        class="menu-button inline-flex items-center justify-center gap-xs min-w-10 min-h-10 px-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change"
+        type="button"
+        popovertarget="site-menu"
+        popovertargetaction="toggle"
+        aria-controls="site-menu"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        <span class="font-label text-label-lg">{ui.menuButton}</span>
+      </button>
+
+      <ul id="site-menu" class="site-menu">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class="nav-link font-label text-label-lg"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <!-- Active Language Switcher (ES | CA) -->
+    <div class="lang-switcher flex items-center gap-sm md:gap-md">
+      <div
+        class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-low p-xs"
+        role="group"
+        aria-label={ui.langGroupLabel}
+      >
+        {
+          languages.map(({ code, href, active }) => (
+            <a
+              href={href}
+              hreflang={code}
+              lang={code}
+              aria-current={active ? 'true' : undefined}
+              class:list={[
+                'px-sm py-xs rounded-full font-label text-label-sm transition-colors duration-state-change ease-state-change',
+                active
+                  ? 'bg-light-primary text-light-on-primary'
+                  : 'text-light-on-surface-variant hover:text-light-on-surface',
+              ]}
+            >
+              {code.toUpperCase()}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    import('@oddbird/popover-polyfill');
+  }
+
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const inner = header?.querySelector<HTMLElement>('.header-inner');
+  const menu = header?.querySelector<HTMLElement>('#site-menu');
+
+  if (header && inner && menu) {
+    let lastCollapsedWidth = 0;
+
+    const syncLayout = () => {
+      const wasWide = header.classList.contains('is-wide');
+      const currentWidth = header.clientWidth;
+
+      if (!wasWide && currentWidth <= lastCollapsedWidth && lastCollapsedWidth > 0) {
+        return;
+      }
+
+      const wasOpen = !wasWide && menu.matches(':popover-open');
+
+      header.classList.add('is-measuring', 'is-wide');
+      menu.removeAttribute('popover');
+
+      const fitsInline = inner.scrollWidth <= inner.clientWidth;
+
+      if (fitsInline) {
+        lastCollapsedWidth = 0;
+      } else {
+        header.classList.remove('is-wide');
+        menu.setAttribute('popover', 'auto');
+        lastCollapsedWidth = currentWidth;
+        if (wasOpen && typeof menu.showPopover === 'function') {
+          menu.showPopover();
+        }
+      }
+
+      requestAnimationFrame(() => {
+        header.classList.remove('is-measuring');
+      });
+    };
+
+    syncLayout();
+
+    const ro = new ResizeObserver(() => {
+      syncLayout();
+    });
+    ro.observe(header);
+    ro.observe(menu);
+  }
+</script>

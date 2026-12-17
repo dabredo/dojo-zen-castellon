@@ -1,0 +1,42 @@
+---
+interface Props {
+  kicker: string;
+  title: string;
+  lead?: string;
+  narrow?: boolean;
+}
+
+const { kicker, title, lead, narrow = false } = Astro.props;
+const hasSlot = Astro.slots.has('default');
+---
+
+<section class="bg-light-tertiary/10 border-b border-light-outline-variant">
+  <div
+    class:list={[
+      'mx-auto px-md md:px-xl py-xl md:py-2xl',
+      narrow ? 'max-w-[760px]' : 'max-w-[1200px]',
+      hasSlot && 'flex flex-col gap-md md:gap-lg',
+    ]}
+  >
+    <div class:list={['flex flex-col gap-sm', !narrow && 'max-w-3xl']}>
+      <span class="font-mono text-mono-sm text-light-secondary uppercase tracking-wider">
+        {kicker}
+      </span>
+      <h1
+        id="main-heading"
+        tabindex="-1"
+        class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance"
+      >
+        {title}
+      </h1>
+      {
+        lead && (
+          <p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant text-pretty">
+            {lead}
+          </p>
+        )
+      }
+    </div>
+    <slot />
+  </div>
+</section>

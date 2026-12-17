@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    background-color: #FAF9F7;
+    color: #1A1C1B;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  :where(a:any-link, button):focus-visible {
+    outline: 2px solid #15382C;
+    outline-offset: 2px;
+  }
+}
+
+/* Material Symbols sizing from Stitch design system */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Accessible visually-hidden utility with focus opt-out for skip links */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:is(:focus-within, :active) {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 50;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  background-color: #15382C;
+  color: #FFFFFF;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Responsive Site Navigation (single semantic nav + Popover API + Anchor Positioning) */
+.site-header .header-inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.site-header .site-nav {
+  order: 3;
+}
+
+.site-header .lang-switcher {
+  order: 2;
+  margin-inline-start: auto;
+}
+
+.site-header.is-wide .site-nav {
+  order: 2;
+}
+
+.site-header.is-wide .lang-switcher {
+  order: 3;
+  margin-inline-start: 0;
+}
+
+.site-header.is-measuring,
+.site-header.is-measuring * {
+  transition: none !important;
+}
+
+.site-header {
+  --header-height: 3.5rem;
+}
+
+@media (min-width: 768px) {
+  .site-header {
+    --header-height: 4rem;
+  }
+}
+
+.site-header .site-menu {
+  position: fixed;
+  inset: auto;
+  inset-block-start: calc(var(--header-height) + 1px);
+  inset-inline: 0;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: fit-content;
+  max-block-size: calc(100dvh - var(--header-height) - 1px);
+  margin: 0;
+  padding-block: 0.75rem;
+  padding-inline: 1rem;
+  border: 0;
+  border-block-end: 1px solid #C1C8C3;
+  border-radius: 0;
+  background-color: #FFFFFF;
+  color: #1A1C1B;
+  box-shadow: 0 8px 24px -8px rgb(26 28 27 / 0.1);
+  overflow: auto;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .site-header:not(.is-wide) .site-menu {
+    padding-inline: 2rem;
+  }
+}
+
+@supports not selector(:popover-open) {
+  .site-header:not(.is-wide) .site-menu[popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.site-header:not(.is-wide) .site-menu[popover]:is(:popover-open, .\:popover-open) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.site-header.is-wide .menu-button {
+  display: none;
+}
+
+.site-header.is-wide .site-menu {
+  position: static;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.5rem;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-header.is-wide .site-menu::backdrop {
+  display: none;
+}
+
+.site-header .nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.5rem;
+  padding-block: 0.25rem;
+  padding-inline: 0.5rem;
+  color: #414845;
+  border-block-end: 2px solid transparent;
+  transition: color 150ms ease-out, border-color 150ms ease-out, background-color 150ms ease-out;
+}
+
+.site-header.is-wide .nav-link {
+  min-block-size: 1.75rem;
+  padding-inline: 0;
+}
+
+.site-header .nav-link:hover {
+  color: #1A1C1B;
+}
+
+.site-header .nav-link[aria-current="page"] {
+  color: #15382C;
+  border-block-end-color: #15382C;
+}
+
+.site-header:not(.is-wide) .site-menu li {
+  inline-size: 100%;
+}
+
+.site-header:not(.is-wide) .nav-link {
+  display: flex;
+  inline-size: 100%;
+  justify-content: flex-end;
+  text-align: end;
+}
+
+.site-header:not(.is-wide) .nav-link[aria-current="page"] {
+  background-color: #F4F4F1;
+  border-block-end-color: transparent;
+  border-inline-end: 3px solid #15382C;
+  padding-inline-end: 0.75rem;
+}
+
+@media (forced-colors: active) {
+  .site-header .nav-link[aria-current="page"] {
+    border-color: LinkText;
+    text-decoration: underline;
+  }
+}

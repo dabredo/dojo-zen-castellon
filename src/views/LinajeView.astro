@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import InvitationStrip from '../components/InvitationStrip.astro';
+import type { Lang } from '../consts';
+import { LINAJE_CONTENT } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = LINAJE_CONTENT[lang];
+
+const lineageLd = {
+  '@type': 'ItemList',
+  name: t.title,
+  description: t.metaDescription,
+  itemListOrder: 'https://schema.org/ItemListOrderAscending',
+  numberOfItems: t.masters.length,
+  itemListElement: t.masters.map((master, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Person',
+      name: master.name,
+      description: master.paragraphs[0],
+      image: `https://dojozencastello.es${master.image}`,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  mainId="linaje"
+  jsonLd={lineageLd}
+>
+  <PageHeader kicker={t.kicker} title={t.title} lead={t.lead}>
+    <nav aria-label={t.jumpAriaLabel} class="flex flex-wrap items-center gap-xs pt-xs">
+      {
+        t.masters.map((m) => (
+          <a
+            href={`#${m.id}`}
+            class:list={[
+              'px-sm py-xs rounded-full bg-light-surface-container-lowest hover:bg-light-surface-container font-mono text-mono-sm transition-colors',
+              m.highlighted
+                ? 'border border-light-primary text-light-primary'
+                : 'border border-light-outline-variant text-light-on-surface',
+            ]}
+          >
+            {m.shortName}
+          </a>
+        ))
+      }
+    </nav>
+  </PageHeader>
+
+  <!-- Chronological Lineage Cards -->
+  <section class="max-w-[1200px] mx-auto px-md md:px-xl py-xl md:py-2xl">
+    <ol class="flex flex-col gap-lg" role="list">
+      {
+        t.masters.map((master) => (
+          <li>
+            <article
+              id={master.id}
+              class:list={[
+                'rounded-sm bg-light-surface-container-lowest overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch',
+                master.highlighted
+                  ? 'border-2 border-light-primary'
+                  : 'border border-light-outline-variant',
+              ]}
+            >
+              <div class="relative md:col-span-3 bg-light-surface-container aspect-[4/3] md:aspect-auto md:min-h-[220px] overflow-hidden">
+                <img
+                  src={master.image}
+                  alt={master.name}
+                  width={master.width}
+                  height={master.height}
+                  loading="lazy"
+                  class="md:absolute md:inset-0 w-full h-full object-cover object-top"
+                />
+              </div>
+              <div class="md:col-span-9 p-lg md:p-xl flex flex-col justify-center gap-sm">
+                <div class="flex flex-col gap-xs">
+                  <div class="flex flex-wrap items-center justify-between gap-sm md:gap-md">
+                    <h2
+                      class:list={[
+                        'font-headline text-headline-md',
+                        master.highlighted ? 'text-light-primary' : 'text-light-on-surface',
+                      ]}
+                    >
+                      {master.name}
+                    </h2>
+                    {master.highlighted ? (
+                      <span class="px-sm py-xs rounded-full bg-light-surface-container-low font-mono text-mono-sm text-light-primary shrink-0">
+                        {master.badge}
+                      </span>
+                    ) : (
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant shrink-0">
+                        {master.badge}
+                      </span>
+                    )}
+                  </div>
+                  <span
+                    class:list={[
+                      'font-mono text-mono-sm uppercase',
+                      master.highlighted ? 'text-light-primary font-medium' : 'text-light-secondary',
+                    ]}
+                  >
+                    {master.era}
+                  </span>
+                </div>
+                {master.paragraphs.map((p) => (
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty leading-relaxed">
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <InvitationStrip lang={lang} />
+</BaseLayout>
