@@ -1,6 +1,6 @@
 ---
 title: Karma
-description: El karma dirige nuestras vidas y la de todos los seres.
+description: El karma es la ley de causa y efecto que guía nuestras vidas en cada instante. Desde el Zen, zazen y los preceptos permiten transformarlo en acción consciente y compasiva.
 pubDate: '2026-12-19'
 lang: es
 translationKey: karma

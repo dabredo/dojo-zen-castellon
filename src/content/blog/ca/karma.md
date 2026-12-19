@@ -1,6 +1,6 @@
 ---
 title: Karma
-description: El karma dirigeix les nostres vides i la de tots els ésseres.
+description: El karma és la llei de causa i efecte que guia les nostres vides en cada instant. Des del Zen, zazen i els preceptes permeten transformar-lo en acció conscient i compassiva.
 pubDate: '2026-12-19'
 lang: ca
 translationKey: karma
