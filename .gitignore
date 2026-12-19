@@ -22,3 +22,6 @@ pnpm-debug.log*
 # local AI agent skills
 .agents/
 skills-lock.json
+
+# Local Netlify folder
+.netlify
