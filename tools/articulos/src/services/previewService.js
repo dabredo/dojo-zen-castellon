@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
-import { execFile } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { marked } from 'marked';
 import { parseMarkdownPost } from '../schema/blogSchema.js';
 
@@ -139,10 +139,14 @@ export async function buildPreviewHtml({ caPath, esPath, imagePath, previewHtmlP
  */
 export function openWithXdg(targetPath) {
   return new Promise((resolve, reject) => {
-    const child = execFile('xdg-open', [targetPath], (err) => {
-      if (err) reject(err);
-      else resolve();
+    const child = spawn('xdg-open', [targetPath], {
+      detached: true,
+      stdio: 'ignore',
     });
-    child.unref();
+    child.once('error', reject);
+    child.once('spawn', () => {
+      child.unref();
+      resolve();
+    });
   });
 }

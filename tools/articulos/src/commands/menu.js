@@ -160,7 +160,11 @@ export async function runDraftMenu({ draftDir, config, watchPreview = false, isE
         });
 
         if (imgAction === 'view') {
-          await openWithXdg(imageLocalPath);
+          try {
+            await openWithXdg(imageLocalPath);
+          } catch (err) {
+            console.error(`No se pudo abrir la imagen (${imageLocalPath}): ${err.message}`);
+          }
         } else if (imgAction === 'replace') {
           await promptAndProcessImage({
             draftDir,
@@ -178,8 +182,12 @@ export async function runDraftMenu({ draftDir, config, watchPreview = false, isE
           previewHtmlPath,
           autoReload: watchPreview,
         });
-        await openWithXdg(previewHtmlPath);
-        console.log(`Vista previa abierta: ${previewHtmlPath}`);
+        try {
+          await openWithXdg(previewHtmlPath);
+          console.log(`Vista previa abierta: ${previewHtmlPath}`);
+        } catch (err) {
+          console.error(`No se pudo abrir la vista previa (${previewHtmlPath}): ${err.message}`);
+        }
         continue;
       }
 
