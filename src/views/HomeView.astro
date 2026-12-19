@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BlogCard from '../components/BlogCard.astro';
+import ContactForm from '../components/ContactForm.astro';
 import { DOJO_INFO, type Lang } from '../consts';
 import { HOME_CONTENT, localePath } from '../i18n/translations';
 import { getPostSlug, getPostsByLang } from '../lib/blog';
@@ -175,118 +176,114 @@ const weeklyEventLd = {
     </div>
   </section>
 
-  <!-- Schedule, Location & Center Map Section -->
+  <!-- Schedule, Location & Contact Section -->
   <section id="horario-ubicacion" class="max-w-[1200px] mx-auto px-md md:px-xl pb-xl md:pb-2xl">
     <div class="grid grid-cols-1 lg:grid-cols-12 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden items-stretch">
-      <div class="lg:col-span-5 p-md md:p-xl flex flex-col justify-between gap-md md:gap-lg lg:border-r border-light-outline-variant">
-        <div class="flex flex-col gap-xs">
-          <span class="font-mono text-mono-sm text-light-secondary uppercase">
-            {t.scheduleKicker}
-          </span>
-          <h2 class="font-headline text-headline-lg text-light-on-surface">
-            {t.scheduleTitle}
-          </h2>
-        </div>
-
-        <div class="flex flex-col gap-md md:gap-lg">
-          <div class="flex items-start gap-sm md:gap-md">
-            <span
-              class="material-symbols-outlined text-title-lg text-light-secondary shrink-0 mt-xs"
-              aria-hidden="true"
-            >
-              schedule
+      <!-- Left: Schedule, Location & Map -->
+      <div class="lg:col-span-6 flex flex-col lg:border-r border-b lg:border-b-0 border-light-outline-variant">
+        <div class="p-md md:p-xl flex flex-col gap-md md:gap-lg">
+          <div class="flex flex-col gap-xs">
+            <span class="font-mono text-mono-sm text-light-secondary uppercase">
+              {t.scheduleKicker}
             </span>
-            <div class="flex flex-col gap-xs">
-              <span class="font-label text-label-sm text-light-on-surface-variant uppercase">
-                {t.scheduleLabel}
-              </span>
-              <span class="font-mono text-mono-md text-light-on-surface tabular-nums">
-                {dojo.scheduleShort}
-              </span>
-              <span class="font-body text-body-sm text-light-on-surface-variant">
-                {dojo.scheduleNote}
-              </span>
-            </div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface">
+              {t.scheduleTitle}
+            </h2>
           </div>
 
-          <div class="pt-md border-t border-light-outline-variant flex items-start gap-sm md:gap-md">
-            <span
-              class="material-symbols-outlined text-title-lg text-light-primary shrink-0 mt-xs"
+          <div class="flex flex-col gap-md md:gap-lg">
+            <div class="flex items-start gap-sm md:gap-md">
+              <span
+                class="material-symbols-outlined text-title-lg text-light-secondary shrink-0 mt-xs"
+                aria-hidden="true"
+              >
+                schedule
+              </span>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase">
+                  {t.scheduleLabel}
+                </span>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums">
+                  {dojo.scheduleShort}
+                </span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">
+                  {dojo.scheduleNote}
+                </span>
+              </div>
+            </div>
+
+            <div class="pt-md border-t border-light-outline-variant flex items-start gap-sm md:gap-md">
+              <span
+                class="material-symbols-outlined text-title-lg text-light-primary shrink-0 mt-xs"
+                aria-hidden="true"
+              >
+                location_on
+              </span>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase">
+                  {t.venueLabel}
+                </span>
+                <span class="font-title text-title-md text-light-on-surface">
+                  {DOJO_INFO.venueName}
+                </span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">
+                  {dojo.address}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Static OpenStreetMap below Location -->
+        <div class="px-md md:px-xl pb-md md:pb-xl lg:flex-1 flex flex-col">
+          <div class="relative h-[220px] lg:h-auto lg:flex-1 lg:min-h-[240px] rounded-sm border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+            <img
+              src="/images/mapa-dojo-castellon.webp"
+              alt={t.mapAriaLabel}
+              width="768"
+              height="408"
+              loading="lazy"
+              class="w-full h-full object-cover object-center"
+            />
+
+            <!-- Centered Dojo Pin -->
+            <div
+              class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
               aria-hidden="true"
             >
-              location_on
-            </span>
-            <div class="flex flex-col gap-xs">
-              <span class="font-label text-label-sm text-light-on-surface-variant uppercase">
-                {t.venueLabel}
-              </span>
-              <span class="font-title text-title-md text-light-on-surface">
+              <span class="mb-xs px-sm py-[2px] rounded-sm bg-light-surface-container-lowest/95 border border-light-outline-variant shadow-sm font-label text-label-sm text-light-on-surface whitespace-nowrap">
                 {DOJO_INFO.venueName}
               </span>
-              <span class="font-mono text-mono-sm text-light-on-surface-variant">
-                {dojo.address}
+              <span class="relative flex items-center justify-center">
+                <span class="absolute w-10 h-10 rounded-full bg-light-primary/20"></span>
+                <span class="relative w-4 h-4 rounded-full bg-light-primary border-2 border-light-on-primary shadow"></span>
               </span>
             </div>
+
+            <span class="absolute bottom-xs right-sm px-xs py-[1px] rounded-sm bg-light-surface/85 font-mono text-[10px] text-light-on-surface-variant">
+              © OpenStreetMap
+            </span>
+
+            <a
+              href={DOJO_INFO.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="absolute bottom-sm left-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm px-sm py-xs inline-flex items-center gap-xs font-label text-label-md text-light-primary hover:bg-light-surface-container transition-colors duration-state-change ease-state-change"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+                location_on
+              </span>
+              <span>{t.openMapsCta}</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+                open_in_new
+              </span>
+            </a>
           </div>
         </div>
-
-        <div class="pt-md border-t border-light-outline-variant flex items-center">
-          <a
-            href={dojo.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-xs px-lg py-sm rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change"
-          >
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
-            <span class="font-label text-label-lg">{t.contactCta}</span>
-          </a>
-        </div>
       </div>
 
-      <!-- Right: Static OpenStreetMap of Castellón centered on C/ Barrachina, 75 (0 cookies, 0 external requests) -->
-      <div class="lg:col-span-7 relative h-[220px] lg:h-auto lg:min-h-[280px] border-t lg:border-t-0 border-light-outline-variant bg-light-surface-container-low overflow-hidden">
-        <img
-          src="/images/mapa-dojo-castellon.webp"
-          alt={t.mapAriaLabel}
-          width="768"
-          height="408"
-          loading="lazy"
-          class="w-full h-full object-cover object-center"
-        />
-
-        <!-- Centered Dojo Pin -->
-        <div
-          class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
-          aria-hidden="true"
-        >
-          <span class="mb-xs px-sm py-[2px] rounded-sm bg-light-surface-container-lowest/95 border border-light-outline-variant shadow-sm font-label text-label-sm text-light-on-surface whitespace-nowrap">
-            {DOJO_INFO.venueName}
-          </span>
-          <span class="relative flex items-center justify-center">
-            <span class="absolute w-10 h-10 rounded-full bg-light-primary/20"></span>
-            <span class="relative w-4 h-4 rounded-full bg-light-primary border-2 border-light-on-primary shadow"></span>
-          </span>
-        </div>
-
-        <span class="absolute bottom-xs right-sm px-xs py-[1px] rounded-sm bg-light-surface/85 font-mono text-[10px] text-light-on-surface-variant">
-          © OpenStreetMap
-        </span>
-
-        <a
-          href={DOJO_INFO.mapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="absolute bottom-md left-md md:bottom-xl md:left-xl bg-light-surface-container-lowest border border-light-outline-variant rounded-sm px-md py-sm inline-flex items-center gap-xs font-label text-label-lg text-light-primary hover:bg-light-surface-container transition-colors duration-state-change ease-state-change"
-        >
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">
-            location_on
-          </span>
-          <span>{t.openMapsCta}</span>
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">
-            open_in_new
-          </span>
-        </a>
-      </div>
+      <!-- Right: Contact (WhatsApp + Netlify Email Form) -->
+      <ContactForm lang={lang} />
     </div>
   </section>
 

@@ -135,6 +135,28 @@ export const HOME_CONTENT = {
     mapAriaLabel:
       'Mapa callejero de ubicación de Yoga Castellón en Calle Barrachina, 75, Castellón de la Plana',
     openMapsCta: 'Abrir en Google Maps',
+    contactFormKicker: 'Contacto',
+    contactFormTitle: 'Apúntate o pide más información',
+    contactWhatsappLead:
+      'La vía más rápida para confirmar asistencia o resolver dudas.',
+    contactWhatsappBtn: 'Escribir por WhatsApp',
+    contactFormLead: 'O envíanos un mensaje por correo:',
+    contactNameLabel: 'Nombre',
+    contactNameError: 'Escribe tu nombre para saber cómo dirigirnos a ti.',
+    contactEmailLabel: 'Correo electrónico',
+    contactEmailHint: 'Formato: nombre@ejemplo.com',
+    contactEmailError: 'Introduce un correo electrónico válido (ejemplo: nombre@ejemplo.com).',
+    contactMessageLabel: 'Mensaje',
+    contactMessageError: 'Escribe un mensaje breve de al menos 10 caracteres.',
+    contactSubmit: 'Enviar mensaje',
+    contactSending: 'Enviando...',
+    contactSuccess: 'Mensaje enviado. Gracias por escribirnos, te responderemos pronto por correo.',
+    contactError:
+      'No se pudo enviar el mensaje en este momento. Inténtalo de nuevo en unos minutos.',
+    contactPrivacyPrefix: 'Solo usaremos estos datos para responder a tu consulta. Consulta nuestra',
+    contactPrivacyLink: 'política de privacidad',
+    contactPrivacyCheckboxBefore: 'He leído y acepto la',
+    contactPrivacyCheckboxError: 'Debes aceptar la política de privacidad antes de enviar el mensaje.',
     blogKicker: 'Blog',
     blogTitle: 'Últimas publicaciones',
     blogViewAll: 'Ver todas',
@@ -180,6 +202,28 @@ export const HOME_CONTENT = {
     mapAriaLabel:
       'Mapa de carrers amb la ubicació de Yoga Castellón al Carrer Barrachina, 75, Castelló de la Plana',
     openMapsCta: 'Obrir a Google Maps',
+    contactFormKicker: 'Contacte',
+    contactFormTitle: 'Apunta’t o demana més informació',
+    contactWhatsappLead:
+      'La via més ràpida per confirmar assistència o resoldre dubtes.',
+    contactWhatsappBtn: 'Escriure per WhatsApp',
+    contactFormLead: 'O envia’ns un missatge per correu:',
+    contactNameLabel: 'Nom',
+    contactNameError: 'Escriu el teu nom per saber com dirigir-nos a tu.',
+    contactEmailLabel: 'Correu electrònic',
+    contactEmailHint: 'Format: nom@exemple.com',
+    contactEmailError: 'Introdueix un correu electrònic vàlid (exemple: nom@exemple.com).',
+    contactMessageLabel: 'Missatge',
+    contactMessageError: 'Escriu un missatge breu d’almenys 10 caràcters.',
+    contactSubmit: 'Enviar missatge',
+    contactSending: 'Enviant...',
+    contactSuccess: 'Missatge enviat. Gràcies per escriure’ns, et respondrem prompte per correu.',
+    contactError:
+      'No s’ha pogut enviar el missatge en aquest moment. Torna-ho a intentar d’aquí a uns minuts.',
+    contactPrivacyPrefix: 'Només farem servir aquestes dades per respondre la teua consulta. Consulta la nostra',
+    contactPrivacyLink: 'política de privacitat',
+    contactPrivacyCheckboxBefore: 'He llegit i accepte la',
+    contactPrivacyCheckboxError: 'Has d’acceptar la política de privacitat abans d’enviar el missatge.',
     blogKicker: 'Blog',
     blogTitle: 'Últimes publicacions',
     blogViewAll: 'Veure totes',
@@ -903,7 +947,7 @@ export const PRIVACIDAD_CONTENT = {
     kicker: 'Información legal',
     title: 'Política de privacidad',
     intro:
-      'Os informamos de que al facilitar vuestros datos de carácter personal de forma libre y voluntaria por correo electrónico o teléfono a Dojo Zen Castelló, prestáis vuestro consentimiento libre, inequívoco, específico e informado para el tratamiento de vuestros datos con la finalidad de atender vuestra solicitud.',
+      'Os informamos de que al facilitar vuestros datos de carácter personal de forma libre y voluntaria por correo electrónico, teléfono o a través del formulario de contacto de Dojo Zen Castelló, prestáis vuestro consentimiento libre, inequívoco, específico e informado para el tratamiento de vuestros datos con la finalidad de atender vuestra solicitud.',
     sections: [
       {
         heading: 'Responsable del tratamiento',
@@ -911,7 +955,7 @@ export const PRIVACIDAD_CONTENT = {
       },
       {
         heading: 'Finalidad y destinatarios',
-        body: 'Contar con vuestros datos de contacto (nombre, teléfono o correo electrónico) tiene como única finalidad responder a vuestras consultas y enviaros información relativa a las sesiones y eventos de práctica del dojo. No se contemplan cesiones de datos a terceros.',
+        body: 'Contar con vuestros datos de contacto (nombre, teléfono o correo electrónico) tiene como única finalidad responder a vuestras consultas y enviaros información relativa a las sesiones y eventos de práctica del dojo. Los envíos del formulario web se procesan a través de Netlify (proveedor de alojamiento del sitio) únicamente para hacernos llegar vuestra consulta; no se contemplan otras cesiones de datos a terceros.',
       },
       {
         heading: 'Enlaces externos y cookies',
@@ -926,7 +970,7 @@ export const PRIVACIDAD_CONTENT = {
     kicker: 'Informació legal',
     title: 'Política de privacitat',
     intro:
-      'Us informem que en facilitar les vostres dades de caràcter personal de forma lliure i voluntària per correu electrònic o telèfon al Dojo Zen Castelló, presteu el vostre consentiment lliure, inequívoc, específic i informat per al tractament de les vostres dades amb la finalitat d’atendre la vostra sol·licitud.',
+      'Us informem que en facilitar les vostres dades de caràcter personal de forma lliure i voluntària per correu electrònic, telèfon o a través del formulari de contacte del Dojo Zen Castelló, presteu el vostre consentiment lliure, inequívoc, específic i informat per al tractament de les vostres dades amb la finalitat d’atendre la vostra sol·licitud.',
     sections: [
       {
         heading: 'Responsable del tractament',
@@ -934,7 +978,7 @@ export const PRIVACIDAD_CONTENT = {
       },
       {
         heading: 'Finalitat i destinataris',
-        body: 'Comptar amb les vostres dades de contacte (nom, telèfon o correu electrònic) té com a única finalitat respondre a les vostres consultes i enviar-vos informació relativa a les sessions i esdeveniments de pràctica del dojo. No es contemplen cessions de dades a tercers.',
+        body: 'Comptar amb les vostres dades de contacte (nom, telèfon o correu electrònic) té com a única finalitat respondre a les vostres consultes i enviar-vos informació relativa a les sessions i esdeveniments de pràctica del dojo. Els enviaments del formulari web es processen a través de Netlify (proveïdor d’allotjament del lloc) únicament per fer-nos arribar la vostra consulta; no es contemplen altres cessions de dades a tercers.',
       },
       {
         heading: 'Enllaços externs i galetes',
