@@ -159,8 +159,8 @@ const t = PRACTICA_CONTENT[lang];
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg md:gap-xl items-center">
-        <div class="lg:col-span-5 aspect-[4/3] rounded-sm overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg md:gap-xl items-stretch">
+        <div class="lg:col-span-6 aspect-[4/3] lg:aspect-auto lg:h-full rounded-sm overflow-hidden border border-light-outline-variant bg-[#f8f9f4] flex items-center justify-center">
           <img
             src="/images/tecnica-postura-zazen.webp"
             alt={t.tecnicaImgAlt}
@@ -171,7 +171,7 @@ const t = PRACTICA_CONTENT[lang];
           />
         </div>
 
-        <ol class="lg:col-span-7 flex flex-col gap-md" role="list">
+        <ol class="lg:col-span-6 flex flex-col gap-md" role="list">
           {
             t.tecnicaPillars.map((pillar) => (
               <li class="flex flex-col p-md md:p-lg rounded-sm border border-light-outline-variant bg-light-surface-container-lowest gap-xs">

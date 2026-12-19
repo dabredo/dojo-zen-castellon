@@ -120,8 +120,8 @@ export const HOME_CONTENT = {
       },
       {
         icon: 'directions_walk',
-        title: 'Kinhin y canto de sutras',
-        body: 'Caminata lenta en silencio entre las dos sentadas y recitación final del Hannya Shingyo.',
+        title: 'Kinhin',
+        body: 'Caminata lenta en silencio entre las dos sentadas.',
       },
     ],
     practiceFootnote:
@@ -187,8 +187,8 @@ export const HOME_CONTENT = {
       },
       {
         icon: 'directions_walk',
-        title: 'Kinhin i cant de sutres',
-        body: 'Caminada lenta en silenci entre les dues assegudes i recitació final del Hannya Shingyo.',
+        title: 'Kinhin',
+        body: 'Caminada lenta en silenci entre les dues assegudes.',
       },
     ],
     practiceFootnote:
@@ -653,19 +653,20 @@ export const RECURSOS_CONTENT = {
     sutrasKicker: 'Cantos y recitaciones',
     sutrasTitle: 'Sutras',
     sutrasLead:
-      'Cuadernillos de cantos y sutras que recitamos juntos al concluir la meditación sentada en el dojo.',
+      'Los mismos sutras y cantos tradicionales de la práctica Soto Zen (Hannya Shingyo, los cuatro votos, dedicatorias y sutra del kesa) en dos versiones: fonética sino-japonesa y traducción al catalán.',
     sutras: [
       {
-        meta: 'Recopilación',
-        title: 'Sutras',
+        meta: 'Fonética sino-japonesa',
+        title: 'Sutras en japonés',
         description:
-          'Cuadernillo general de cantos, votos y recitaciones habituales de la práctica.',
+          'Sutra del Kesa, Maka Hannya Haramita Shingyo, Shiguseiganmon (los cuatro votos) y Eko (dedicatorias).',
         href: '/docs/sutras.pdf',
       },
       {
-        meta: 'Hannya Shingyo',
-        title: 'Canto del corazón de la Gran Sabiduría Perfecta',
-        description: 'Texto completo con fonética sino-japonesa y traducción (edición v9).',
+        meta: 'Traducción al catalán',
+        title: 'Sutras en catalán',
+        description:
+          'Los mismos sutras traducidos al catalán (Zen Kannon): Cant del cor de la Gran Saviesa Perfecta, los cuatro votos, dedicatorias y canto del kesa.',
         href: '/docs/cant-del-cor-gran-saviesa-perfecta.pdf',
       },
     ],
@@ -677,7 +678,7 @@ export const RECURSOS_CONTENT = {
       {
         meta: 'Documental · Subtítulos en español',
         title: 'La vida de Dogen',
-        description: 'Biografía completa del fundador de la escuela Soto Zen en Japón.',
+        description: 'Biografía del fundador de la escuela Soto Zen en Japón.',
         href: 'https://www.youtube.com/watch?v=SuC9oA0AfFc',
       },
       {
@@ -687,9 +688,9 @@ export const RECURSOS_CONTENT = {
         href: 'https://www.youtube.com/watch?v=cPYqA22cvlg',
       },
       {
-        meta: 'Cine · Película completa',
+        meta: 'Cine · Película',
         title: 'Un Buda',
-        description: 'Película completa sobre la búsqueda interior y la práctica meditativa.',
+        description: 'Película sobre la búsqueda interior y la práctica meditativa.',
         href: 'https://www.youtube.com/watch?v=P4Xy6dWlqHE',
       },
       {
@@ -760,19 +761,20 @@ export const RECURSOS_CONTENT = {
     sutrasKicker: 'Cants i recitacions',
     sutrasTitle: 'Sutres',
     sutrasLead:
-      'Quaderns de cants i sutres que recitem junts en concloure la meditació asseguda al dojo.',
+      'Els mateixos sutres i cants tradicionals de la pràctica Soto Zen (Hannya Shingyo, els quatre vots, dedicatòries i cant del kesa) en dues versions: fonètica sinojaponesa i traducció al català.',
     sutras: [
       {
-        meta: 'Recull',
-        title: 'Sutres',
+        meta: 'Fonètica sinojaponesa',
+        title: 'Sutres en japonès',
         description:
-          'Quadern general de cants, vots i recitacions habituals de la pràctica.',
+          'Sutra del Kesa, Maka Hannya Haramita Shingyo, Shiguseiganmon (els quatre vots) i Eko (dedicatòries).',
         href: '/docs/sutras.pdf',
       },
       {
-        meta: 'Hannya Shingyo',
-        title: 'Cant del cor de la Gran Saviesa Perfecta',
-        description: 'Text complet amb fonètica sinojaponesa i traducció (edició v9).',
+        meta: 'Traducció al català',
+        title: 'Sutres en català',
+        description:
+          'Els mateixos sutres traduïts al català (Zen Kannon): Cant del cor de la Gran Saviesa Perfecta, els quatre vots, dedicatòries i cant del kesa.',
         href: '/docs/cant-del-cor-gran-saviesa-perfecta.pdf',
       },
     ],
@@ -784,7 +786,7 @@ export const RECURSOS_CONTENT = {
       {
         meta: 'Documental · Subtítols en castellà',
         title: 'La vida de Dogen',
-        description: 'Biografia completa del fundador de l’escola Soto Zen al Japó.',
+        description: 'Biografia del fundador de l’escola Soto Zen al Japó.',
         href: 'https://www.youtube.com/watch?v=SuC9oA0AfFc',
       },
       {
@@ -794,9 +796,9 @@ export const RECURSOS_CONTENT = {
         href: 'https://www.youtube.com/watch?v=cPYqA22cvlg',
       },
       {
-        meta: 'Cinema · Pel·lícula completa',
+        meta: 'Cinema · Pel·lícula',
         title: 'Un Buda',
-        description: 'Pel·lícula completa sobre la recerca interior i la pràctica meditativa.',
+        description: 'Pel·lícula sobre la recerca interior i la pràctica meditativa.',
         href: 'https://www.youtube.com/watch?v=P4Xy6dWlqHE',
       },
       {
@@ -850,8 +852,7 @@ export const GALERIA_CONTENT = {
     ],
     angoMeta: '2023 · 1 fotografía',
     angoTitle: 'Grupo de Castellón en el Ango',
-    angoLead:
-      'Encuentro del grupo de Castellón durante el periodo de práctica intensiva (Ango) de 2023, compartiendo sesiones de Zazen y estudio junto con la sangha.',
+    angoLead: 'Presencia del grupo de Castellón en el Ango de 2023.',
     angoAlt: 'Grupo de Dojo Zen Castelló durante el Ango 2023',
     lightboxLabel: 'Visor de fotografías',
     lightboxClose: 'Cerrar visor',
@@ -898,8 +899,7 @@ export const GALERIA_CONTENT = {
     ],
     angoMeta: '2023 · 1 fotografia',
     angoTitle: 'Grup de Castelló a l’Ango',
-    angoLead:
-      'Trobada del grup de Castelló durant el període de pràctica intensiva (Ango) de 2023, compartint sessions de Zazen i estudi juntament amb la sangha.',
+    angoLead: 'Presència del grup de Castelló a l’Ango de 2023.',
     angoAlt: 'Grup del Dojo Zen Castelló durant l’Ango 2023',
     lightboxLabel: 'Visor de fotografies',
     lightboxClose: 'Tancar visor',
@@ -1003,6 +1003,13 @@ export const VICENT_CONTENT = {
       'Su práctica se basa en el zazen diario, la meditación semanal en grupo —actualmente en Yoga Castellón— y en los retiros con su maestro, Lluís Nansen Salas, en Can Curtius. Como bodhisattva, su objetivo es ayudar a los demás, aliviando el sufrimiento intrínseco a la existencia.',
     ],
     lineageLinkLabel: 'Conoce nuestro linaje Soto Zen',
+    teacher: {
+      kicker: 'Maestro guía · Dojo Zen Barcelona Kannon',
+      name: 'Lluís Nansen Salas',
+      body: 'Lluís Nansen Salas (Barcelona, 1965) es maestro Zen de la escuela Soto, fundador y director del Dojo Zen Barcelona Kannon desde 2008 y discípulo de Roland Yuno Rech, de quien recibió la transmisión del Dharma en 2016. Licenciado en Física Teórica, guía la práctica de nuestro dojo en Castellón.',
+      ctaLabel: 'Visitar zenkannon.org',
+      ctaHref: 'https://zenkannon.org/',
+    },
   },
   ca: {
     metaTitle: 'Vicent Gyoko Breva',
@@ -1018,5 +1025,12 @@ export const VICENT_CONTENT = {
       'La seva pràctica es basa en el zazen diari, la meditació setmanal en grup —actualment a Yoga Castellón— i en els retirs amb el seu mestre, Lluís Nansen Salas, a Can Curtius. Com a bodhisattva, el seu objectiu és ajudar els altres, alleujant el patiment intrínsec a l’existència.',
     ],
     lineageLinkLabel: 'Coneix el nostre llinatge Soto Zen',
+    teacher: {
+      kicker: 'Mestre guia · Dojo Zen Barcelona Kannon',
+      name: 'Lluís Nansen Salas',
+      body: 'Lluís Nansen Salas (Barcelona, 1965) és mestre Zen de l’escola Soto, fundador i director del Dojo Zen Barcelona Kannon des de 2008 i deixeble de Roland Yuno Rech, de qui va rebre la transmissió del Dharma el 2016. Llicenciat en Física Teòrica, guia la pràctica del nostre dojo a Castelló.',
+      ctaLabel: 'Visitar zenkannon.org',
+      ctaHref: 'https://zenkannon.org/',
+    },
   },
 } as const;
