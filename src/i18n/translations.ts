@@ -613,7 +613,7 @@ export const RECURSOS_CONTENT = {
       'Documentos de referencia para profundizar en los fundamentos del Zen Soto, la postura y los textos clásicos de la tradición.',
     textos: [
       {
-        meta: 'Guía introductoria',
+        meta: 'Gudo Nishijima',
         title: 'Introducción al Budismo y Práctica del Zen',
         description: 'Edición en español para quienes se acercan por primera vez al dojo.',
         href: '/docs/ibpz-spanish.pdf',
@@ -627,7 +627,7 @@ export const RECURSOS_CONTENT = {
         featured: true,
       },
       {
-        meta: 'Lectura',
+        meta: 'OSHO',
         title: 'El libro de la nada',
         description: 'Textos breves sobre la vacuidad y la atención en la vida cotidiana.',
         href: '/docs/el-libro-de-la-nada.pdf',
@@ -682,9 +682,10 @@ export const RECURSOS_CONTENT = {
         href: 'https://www.youtube.com/watch?v=SuC9oA0AfFc',
       },
       {
-        meta: 'Canto · Kosen Sangha',
-        title: 'El Canto del Dragón',
-        description: 'Versión en español del canto tradicional de la sangha.',
+        meta: 'Documental · 2005',
+        title: 'El canto del dragón',
+        description:
+          'Centrado en el budismo Zen de la escuela Soto, protagonizado por el maestro Stéphane Thibaut (Kosen) junto a Joel Daguerre.',
         href: 'https://www.youtube.com/watch?v=cPYqA22cvlg',
       },
       {
@@ -696,7 +697,8 @@ export const RECURSOS_CONTENT = {
       {
         meta: 'Fragmento · Cómo cocinar tu vida',
         title: 'Escena de las teteras',
-        description: 'Fragmento sobre la atención plena en los gestos cotidianos.',
+        description:
+          'Documental alemán de 2006–2007 dirigido por Doris Dörrie que usa la cocina y el budismo zen como metáfora para hablar de autocuidado, atención plena y convivencia.',
         href: 'https://www.youtube.com/watch?v=09eXjOdO2rI',
       },
     ],
@@ -721,7 +723,7 @@ export const RECURSOS_CONTENT = {
       'Documents de referència per aprofundir en els fonaments del Zen Soto, la postura i els textos clàssics de la tradició.',
     textos: [
       {
-        meta: 'Guia introductòria',
+        meta: 'Gudo Nishijima',
         title: 'Introducció al Budisme i Pràctica del Zen',
         description: 'Edició introductòria per a qui s’acosta per primera vegada al dojo.',
         href: '/docs/ibpz-spanish.pdf',
@@ -735,7 +737,7 @@ export const RECURSOS_CONTENT = {
         featured: true,
       },
       {
-        meta: 'Lectura',
+        meta: 'OSHO',
         title: 'El libro de la nada',
         description: 'Textos breus sobre la vacuïtat i l’atenció en la vida quotidiana.',
         href: '/docs/el-libro-de-la-nada.pdf',
@@ -790,9 +792,10 @@ export const RECURSOS_CONTENT = {
         href: 'https://www.youtube.com/watch?v=SuC9oA0AfFc',
       },
       {
-        meta: 'Cant · Kosen Sangha',
-        title: 'El Cant del Drac',
-        description: 'Versió del cant tradicional de la sangha.',
+        meta: 'Documental · 2005',
+        title: 'El cant del drac',
+        description:
+          'Centrat en el budisme Zen de l’escola Soto, protagonitzat pel mestre Stéphane Thibaut (Kosen) juntament amb Joel Daguerre.',
         href: 'https://www.youtube.com/watch?v=cPYqA22cvlg',
       },
       {
@@ -804,7 +807,8 @@ export const RECURSOS_CONTENT = {
       {
         meta: 'Fragment · Com cuinar la teva vida',
         title: 'Escena de les teteres',
-        description: 'Fragment sobre l’atenció plena en els gestos quotidians.',
+        description:
+          'Documental alemany de 2006–2007 dirigit per Doris Dörrie que fa servir la cuina i el budisme zen com a metàfora per parlar d’autocura, atenció plena i convivència.',
         href: 'https://www.youtube.com/watch?v=09eXjOdO2rI',
       },
     ],
